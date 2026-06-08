@@ -1,0 +1,75 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.smoke</groupId>
+  <artifactId>multi-parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Multi Module Smoke - Legacy Java 8 Project</name>
+  <description>Multi-module Maven project with legacy Java 8 patterns requiring modernization</description>
+
+  <modules>
+    <module>module-core</module>
+    <module>module-web</module>
+  </modules>
+
+  <properties>
+    <!-- Java 8 configuration - needs upgrade to 11/17/21 -->
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+    <java.version>1.8</java.version>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- Legacy javax dependencies - need migration to jakarta -->
+    <javax.persistence.version>2.2</javax.persistence.version>
+    <javax.servlet.version>4.0.1</javax.servlet.version>
+    <junit.version>4.13.2</junit.version>
+    <commons.lang.version>2.6</commons.lang.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- Legacy javax.persistence API -->
+      <dependency>
+        <groupId>javax.persistence</groupId>
+        <artifactId>javax.persistence-api</artifactId>
+        <version>${javax.persistence.version}</version>
+      </dependency>
+      <!-- Legacy javax.servlet API -->
+      <dependency>
+        <groupId>javax.servlet</groupId>
+        <artifactId>javax.servlet-api</artifactId>
+        <version>${javax.servlet.version}</version>
+        <scope>provided</scope>
+      </dependency>
+      <!-- Legacy commons-lang (not commons-lang3) -->
+      <dependency>
+        <groupId>commons-lang</groupId>
+        <artifactId>commons-lang</artifactId>
+        <version>${commons.lang.version}</version>
+      </dependency>
+      <!-- JUnit 4 - needs upgrade to JUnit 5 -->
+      <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>${junit.version}</version>
+        <scope>test</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.8.1</version>
+          <configuration>
+            <source>${maven.compiler.source}</source>
+            <target>${maven.compiler.target}</target>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

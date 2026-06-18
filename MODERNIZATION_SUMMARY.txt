@@ -1,0 +1,11 @@
+Modernization Summary
+=====================
+
+Program: Test_Java
+Wave: 1
+Download Mode: changed
+Files Included: 7
+Files Changed: 7
+Total Patches: 7
+Evidence Decision: accepted
+Critics Passed: 3/3

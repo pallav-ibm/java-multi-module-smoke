@@ -15,43 +15,43 @@
 
   <properties>
     <!-- Java 8 configuration - needs upgrade to 11/17/21 -->
-    <maven.compiler.source>1.8</maven.compiler.source>
-    <maven.compiler.target>1.8</maven.compiler.target>
-    <java.version>1.8</java.version>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+    <java.version>21</java.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <!-- Legacy javax dependencies - need migration to jakarta -->
-    <javax.persistence.version>2.2</javax.persistence.version>
-    <javax.servlet.version>4.0.1</javax.servlet.version>
-    <junit.version>4.13.2</junit.version>
-    <commons.lang.version>2.6</commons.lang.version>
+    <javax.persistence.version>3.1.0</javax.persistence.version>
+    <javax.servlet.version>6.0.0</javax.servlet.version>
+    <junit.version>5.10.2</junit.version>
+    <commons.lang.version>3.14.0</commons.lang.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
       <!-- Legacy javax.persistence API -->
       <dependency>
-        <groupId>javax.persistence</groupId>
-        <artifactId>javax.persistence-api</artifactId>
+        <groupId>jakarta.persistence</groupId>
+        <artifactId>jakarta.persistence-api</artifactId>
         <version>${javax.persistence.version}</version>
       </dependency>
       <!-- Legacy javax.servlet API -->
       <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>javax.servlet-api</artifactId>
+        <groupId>jakarta.servlet</groupId>
+        <artifactId>jakarta.servlet-api</artifactId>
         <version>${javax.servlet.version}</version>
         <scope>provided</scope>
       </dependency>
       <!-- Legacy commons-lang (not commons-lang3) -->
       <dependency>
-        <groupId>commons-lang</groupId>
-        <artifactId>commons-lang</artifactId>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
         <version>${commons.lang.version}</version>
       </dependency>
       <!-- JUnit 4 - needs upgrade to JUnit 5 -->
       <dependency>
-        <groupId>junit</groupId>
-        <artifactId>junit</artifactId>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter</artifactId>
         <version>${junit.version}</version>
         <scope>test</scope>
       </dependency>
